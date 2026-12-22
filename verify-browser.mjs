@@ -1,0 +1,4 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {execute} from './browser-agent.mjs';
+const read=n=>JSON.parse(fs.readFileSync(new URL(n,import.meta.url)));const model=read('router_model.json'),policy=read('policy.json'),config=read('config.json'),rows=read('evaluation_rows.json'),report=read('report.json');let n=0;
+for(const row of rows){const r=execute(row.query,model,policy,config);assert.equal(r.prediction.intent,row.predicted_intent,row.query);assert.equal(r.decision,row.route,row.query);assert.equal(r.source,row.source,row.query);assert.deepEqual(r.trace.map(s=>s.node),row.trace_nodes,row.query);if(r.decision===row.gold_route)n++}
+assert.equal(n,report.guarded.route_correct);console.log('Python LangGraph / JavaScript parity verified on',rows.length,'held-out queries; routing correct',n);
