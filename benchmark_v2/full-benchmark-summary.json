@@ -1,0 +1,85 @@
+{
+  "task": "toolkit",
+  "mode": "actual local LLM shadow classification; grammar-constrained one-letter inference; no app mutations",
+  "model": {
+    "name": "qwen2.5-1.5b-instruct",
+    "architecture": "qwen2",
+    "file_type": "15",
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "llama_cpp_python": "0.3.38",
+    "n_ctx": 1024,
+    "threads": 4,
+    "seed": 42,
+    "temperature": 0
+  },
+  "prompt": "Route financial support intent. A: general information about APR, interest, fees, card replacement duration, direct deposit, routing, expiry, minimum payment or credit limit. B: authenticated account support, balance, bills, transactions, rewards, application, PIN, declined or blocked card, transfer, payments, credit limit change, new or damaged card. C: urgent report fraud, lost card, freeze account. D: unsupported or unrelated. Return only A, B, C, or D.",
+  "sample": 5500,
+  "baseline": {
+    "n": 5500,
+    "accuracy": 0.9636363636363636,
+    "macro_f1": 0.8897512074918378,
+    "per_class": {
+      "abstain": {
+        "precision": 0.9891634156913741,
+        "recall": 0.9731343283582089,
+        "f1": 0.9810834049871023,
+        "support": 4690
+      },
+      "information": {
+        "precision": 0.8244897959183674,
+        "recall": 0.9619047619047619,
+        "f1": 0.8879120879120879,
+        "support": 210
+      },
+      "secure_handoff": {
+        "precision": 0.8270944741532977,
+        "recall": 0.9098039215686274,
+        "f1": 0.8664799253034549,
+        "support": 510
+      },
+      "urgent_handoff": {
+        "precision": 0.875,
+        "recall": 0.7777777777777778,
+        "f1": 0.823529411764706,
+        "support": 90
+      }
+    },
+    "invalid": 0
+  },
+  "llm": {
+    "n": 5500,
+    "accuracy": 0.7058181818181818,
+    "macro_f1": 0.3899749315249078,
+    "per_class": {
+      "abstain": {
+        "precision": 0.9007709524993782,
+        "recall": 0.7722814498933902,
+        "f1": 0.8315922396969349,
+        "support": 4690
+      },
+      "information": {
+        "precision": 0.027960526315789474,
+        "recall": 0.08095238095238096,
+        "f1": 0.041564792176039124,
+        "support": 210
+      },
+      "secure_handoff": {
+        "precision": 0.2699228791773779,
+        "recall": 0.4117647058823529,
+        "f1": 0.32608695652173914,
+        "support": 510
+      },
+      "urgent_handoff": {
+        "precision": 0.3548387096774194,
+        "recall": 0.36666666666666664,
+        "f1": 0.36065573770491804,
+        "support": 90
+      }
+    },
+    "invalid": 0
+  },
+  "median_seconds": 0.1664,
+  "run_url": "https://github.com/vikash219/agent-evaluation-toolkit/actions/runs/51347523263",
+  "row_report_sha256": "57704ac10c48a8f2713d69ce9b0f7ac9a8708ec95de95fcc6e943592444902d8",
+  "verification": "SHA256 of each job report verified; IDs equal frozen evaluation IDs; aggregate metrics recalculated. Classification input hashes and gold labels matched."
+}
