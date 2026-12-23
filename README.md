@@ -80,3 +80,7 @@ Vikash Kumar · Independent AI engineering portfolio.
 ## Reproducible local LLM pilot
 
 [Benchmark v2 — public data, model hash, runnable code, and actual results](benchmark_v2/README.md). 24 inference cases: LLM 29.17% accuracy vs 87.50% existing baseline. Experimental evidence only; existing benchmark results and application behavior are unchanged.
+
+### Second local model
+
+Qwen2.5-1.5B-Instruct: 24 matched public-data pilot cases, accuracy 37.50%, macro F1 36.51%. Source reconstruction verified; full-split inference remains pending. [Results and reproducibility instructions](benchmark_v2/README.md).

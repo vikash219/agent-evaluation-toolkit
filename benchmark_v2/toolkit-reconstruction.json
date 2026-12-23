@@ -1,0 +1,14 @@
+{
+  "task": "toolkit",
+  "source_blob_checks": "passed",
+  "samples": {
+    "toolkit.json": {
+      "count": 24,
+      "identical_to_original_inputs": true,
+      "canonical_sha256": "69175e35e46dba2c923c75ae3776fc1b65d454ca9eca2694a017a3dd59373896"
+    }
+  },
+  "full_eligible_cases": {
+    "toolkit.json": 5500
+  }
+}
