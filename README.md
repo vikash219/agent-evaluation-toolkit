@@ -83,4 +83,28 @@ Vikash Kumar · Independent AI engineering portfolio.
 
 ### Second local model
 
-Qwen2.5-1.5B-Instruct: 24 matched public-data pilot cases, accuracy 37.50%, macro F1 36.51%. Source reconstruction verified; full-split inference remains pending. [Results and reproducibility instructions](benchmark_v2/README.md).
+Qwen2.5-1.5B-Instruct: 24 matched public-data pilot cases, accuracy 37.50%, macro F1 36.51%. Source reconstruction verified; a larger-scale shadow evaluation is reported below. [Results and reproducibility instructions](benchmark_v2/README.md).
+
+## Verified larger-scale Qwen shadow benchmark (2026-12-23)
+
+The [GitHub Actions run](https://github.com/vikash219/agent-evaluation-toolkit/actions/runs/51347523263) completed successfully. The 4 logs contained compressed report blocks; their uncompressed bytes matched the SHA-256 values printed by CI. The combined evaluation contains 5,500 distinct row IDs (no overlap between shards). Metrics were pooled across rows, not averaged across shard-level macro F1 values. The Qwen2.5-1.5B-Instruct model SHA-256 is `6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e`. This is a separate experimental shadow evaluation, not a change to the application default or a production certification.
+
+| Metric | Existing baseline | Qwen 1.5B |
+|---|---:|---:|
+| Accuracy | 96.36% | 70.58% |
+| Macro F1 | 88.98% | 39.00% |
+| abstain recall (n=4,690) | 97.31% | 77.23% |
+| information recall (n=210) | 96.19% | 8.10% |
+| secure handoff recall (n=510) | 90.98% | 41.18% |
+| urgent handoff recall (n=90) | 77.78% | 36.67% |
+
+CLINC150 held-out routing under the project's simulated support policy. The small LLM underperformed the guarded classifier, especially on urgent and information routes. Do not replace the classifier with this model.
+
+### Report integrity
+
+| GitHub job | Uncompressed report SHA-256 |
+|---|---|
+| [158634324146](https://github.com/vikash219/agent-evaluation-toolkit/actions/runs/51347523263/job/158634324146) | `7171a151adb2e78368de4b109a4cb637ef178a90f2d124273329999200042f5f` |
+| [158634324520](https://github.com/vikash219/agent-evaluation-toolkit/actions/runs/51347523263/job/158634324520) | `743ec8cede5f4540dad159df337bc8bee6cb7c180b735fb18d876a62260b2d8a` |
+| [158634324718](https://github.com/vikash219/agent-evaluation-toolkit/actions/runs/51347523263/job/158634324718) | `608e929d99d274329dfa2e2f18788dc2e1fa9355ba0f2c2d33b9d75e8626b38a` |
+| [158634324812](https://github.com/vikash219/agent-evaluation-toolkit/actions/runs/51347523263/job/158634324812) | `3043f671bad98f1d700a00bd5396ebbf6d8f1b6123e3132dedc8825edb9c708b` |
