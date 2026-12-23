@@ -76,3 +76,7 @@ Larson et al., *An Evaluation Dataset for Intent Classification and Out-of-Scope
 ## Author
 
 Vikash Kumar · Independent AI engineering portfolio.
+
+## Reproducible local LLM pilot
+
+[Benchmark v2 — public data, model hash, runnable code, and actual results](benchmark_v2/README.md). 24 inference cases: LLM 29.17% accuracy vs 87.50% existing baseline. Experimental evidence only; existing benchmark results and application behavior are unchanged.
